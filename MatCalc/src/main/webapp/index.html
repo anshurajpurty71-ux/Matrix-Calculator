@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matrix Calculator — addition, subtraction, multiplication, determinant, and inverse for matrices up to 10×10.">
+<meta name="theme-color" content="#0f172a">
+<title>Matrix Calculator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='14' font-family='sans-serif' fill='white' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+<header class="app-header">
+<h1 class="title">Matrix Calculator</h1>
+<p class="subtitle">Addition, subtraction, multiplication, determinant, and inverse — integer matrices up to 10×10</p>
+</header>
+
+<section class="panel operation-panel">
+<form class="operation-form" onsubmit="return false;">
+<label class="field-label" for="op">Select operation</label>
+<div class="operation-controls">
+<select name="op" id="op" class="operation-select" aria-label="Matrix operation">
+<option value="+">Addition</option>
+<option value="-">Subtraction</option>
+<option value="*">Multiplication</option>
+<option value="det">Determinant</option>
+<option value="inv">Inverse</option>
+</select>
+<button type="button" id="btn-configure" class="btn btn-secondary" onclick="displayInputGrid()">
+Configure Matrices
+</button>
+</div>
+</form>
+</section>
+
+<section class="matrices-section">
+<div class="input-grid-row">
+
+<div id="input-tab-1" class="input-box">
+<h3 class="matrix-label">Matrix A</h3>
+<p class="setup-hint">Choose an operation, then click <strong>Configure Matrices</strong>.</p>
+<div id="input-grid-1" class="matrix-grid"></div>
+</div>
+
+<div id="input-tab-2" class="input-box" hidden>
+<h3 class="matrix-label">Matrix B</h3>
+<div id="input-grid-2" class="matrix-grid"></div>
+</div>
+
+</div>
+</section>
+
+<section class="actions-bar">
+<button type="button" id="btn-compute" class="btn btn-primary" onclick="performOperation()">
+Compute Result
+</button>
+</section>
+
+<section id="output" class="output-section" aria-live="polite" aria-atomic="true"></section>
+
+<footer class="app-footer">
+<span>Matrix Calculator</span>
+<span class="footer-sep" aria-hidden="true">·</span>
+<span>Deploy-ready WAR · Tomcat 10+</span>
+</footer>
+
+</div>
+
+</body>
+</html>
